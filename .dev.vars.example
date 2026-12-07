@@ -1,0 +1,3 @@
+# Sao chép thành .dev.vars để chạy thử trên máy (tệp .dev.vars đã được .gitignore chặn)
+GAS_URL=https://script.google.com/macros/s/XXXX/exec
+GAS_KEY=doi-thanh-chuoi-bi-mat-cua-ban
