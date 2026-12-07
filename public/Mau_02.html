@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mẫu 02UBKT - UBKT Đảng ủy trực thuộc</title>
+<script src="https://unpkg.com/docx@8.0.0/build/index.js"></script><script src="config.js"></script><script src="chibo.js"></script>
+<link rel="stylesheet" href="common.css"></head><body><div id="app"></div><script src="common.js"></script>
+<script>
+const P=(a,b,c,d)=>[a,b,c,d];
+const T1="Tên tổ chức đảng được kiểm tra",T2="Chi bộ/đảng bộ trực thuộc",V="Họ tên đảng viên được kiểm tra";
+initMau({id:"Mau_02",code:"MẪU 02UBKT",sub:"(Dành cho UBKT Đảng ủy trực thuộc)",unitLabel:"UBKT Đảng ủy",
+title:"SỐ LIỆU CÔNG TÁC KIỂM TRA, GIÁM SÁT, THI HÀNH KỶ LUẬT ĐẢNG CỦA UBKT ĐẢNG ỦY",
+org1:"ĐẢNG BỘ PHƯỜNG THANH KHÊ",org2:u=>"ỦY BAN KIỂM TRA "+u.replace(/^UBKT\s+/i,""),sign:["T/M ỦY BAN KIỂM TRA","CHỦ NHIỆM"],done:"hoàn thành",
+sections:[
+{t:"I. KIỂM TRA KHI CÓ DẤU HIỆU VI PHẠM",r:[
+P(T1,T2,"Ghi dấu hiệu vi phạm và nội dung kiểm tra: chấp hành Điều lệ, nghị quyết, quy định; nguyên tắc tổ chức; đoàn kết nội bộ; quản lý tài chính, tài sản; phòng chống tham nhũng, lãng phí, tiêu cực; công tác cán bộ; nội dung khác.","Kết luận: có/không có vi phạm; phải thi hành/đã thi hành kỷ luật; đề nghị cấp có thẩm quyền xử lý."),
+P(V,"Chức vụ","Ghi dấu hiệu vi phạm và nội dung kiểm tra: điều đảng viên không được làm; nhiệm vụ được giao; chấp hành quy định; đạo đức, lối sống, nêu gương; tham nhũng, tiêu cực; kê khai tài sản, thu nhập; nội dung khác.","Kết luận: có/không có vi phạm; phải thi hành/đã thi hành kỷ luật; đề nghị cấp có thẩm quyền xử lý.")]},
+{t:"II. KIỂM TRA TỔ CHỨC ĐẢNG CẤP DƯỚI THỰC HIỆN NHIỆM VỤ KIỂM TRA, GIÁM SÁT VÀ THI HÀNH KỶ LUẬT",r:[
+P(T1,T2,"Ghi rõ nội dung kiểm tra: việc xây dựng chương trình, kế hoạch; tổ chức thực hiện kiểm tra, giám sát; xem xét, thi hành kỷ luật; lưu trữ hồ sơ, chế độ báo cáo.","Kết quả, ưu điểm, hạn chế; yêu cầu khắc phục/kiến nghị (nếu có).")]},
+{t:"III. GIÁM SÁT CHUYÊN ĐỀ",r:[
+P("Tên tổ chức đảng được giám sát",T2,"Ghi chuyên đề, nội dung giám sát: việc lãnh đạo, chỉ đạo; thực hiện quy chế; chấp hành quy định; thực hiện kết luận kiểm tra, giám sát; công tác cán bộ; tài chính, tài sản; nội dung khác.","Số tổ chức thực hiện tốt; số có hạn chế, khuyết điểm; số chuyển kiểm tra khi có dấu hiệu vi phạm."),
+P("Họ tên đảng viên được giám sát","Chức vụ","Ghi chuyên đề và nội dung giám sát: chấp hành Điều lệ, nghị quyết, quy định; nhiệm vụ được giao; đạo đức, lối sống, nêu gương; kê khai tài sản, thu nhập; nội dung khác.","Số đảng viên thực hiện tốt; số có hạn chế, khuyết điểm; số chuyển kiểm tra khi có dấu hiệu vi phạm.")]},
+{t:"IV. KIỂM TRA TÀI CHÍNH ĐẢNG, THU NỘP VÀ SỬ DỤNG ĐẢNG PHÍ",r:[
+P(T1,T2,"Ghi nội dung kiểm tra: thu, chi ngân sách; quản lý tài chính, tài sản; thu, nộp, quản lý và sử dụng đảng phí.","Kết quả; số tiền sai phạm/kiến nghị thu hồi (nếu có); yêu cầu khắc phục.")]},
+{t:"V. THI HÀNH KỶ LUẬT, GIẢI QUYẾT TỐ CÁO, KHIẾU NẠI, ĐƠN THƯ",r:[
+P("Tên tổ chức đảng/đảng viên bị xem xét kỷ luật","Loại tổ chức/chức vụ","Nêu hành vi vi phạm, quy trình xem xét và thẩm quyền xử lý.","Hình thức kỷ luật; số, ngày quyết định; kết quả thực hiện."),
+P("Tổ chức/đảng viên có đơn","Loại đơn, chức vụ","Ghi loại đơn, nội dung, ngày nhận, quá trình kiểm tra/xác minh và hướng xử lý.","Đã giải quyết/chuyển/hướng dẫn/lưu; kết quả và ngày hoàn thành.")]},
+{t:"VI. NHIỆM VỤ KHÁC (NẾU CÓ)",r:[
+P("Đảng viên được xác minh tài sản, thu nhập/đối tượng khác","Chức vụ","Ghi nội dung, căn cứ và phạm vi thực hiện theo nhiệm vụ được giao.","Kết quả thực hiện, kiến nghị (nếu có).")]}
+]});
+</script></body></html>
