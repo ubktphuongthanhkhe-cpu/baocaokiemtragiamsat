@@ -1,0 +1,9 @@
+name = "baocaokiemtragiamsat"   # PHẢI trùng tên Worker trên Cloudflare (Workers & Pages > tên dự án)
+main = "worker.js"
+compatibility_date = "2025-01-01"
+keep_vars = true   # giữ biến/secret đặt trên dashboard khi deploy
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
