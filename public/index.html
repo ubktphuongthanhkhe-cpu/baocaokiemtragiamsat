@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BÁO CÁO KIỂM TRA - GIÁM SÁT</title><script src="chibo.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:linear-gradient(135deg,#eef2f3,#8e9eab);min-height:100vh;padding:20px;display:flex;justify-content:center;align-items:flex-start}
+.c{background:#fff;border-radius:12px;box-shadow:0 8px 24px #0002;width:100%;max-width:520px;padding:26px 18px;text-align:center}
+.c img{width:96px;height:96px;object-fit:contain}h1{color:#1F74AD;font-size:19px;margin:8px 0 18px}
+.m{margin-bottom:12px;border-radius:12px;overflow:hidden;background:#3498db;box-shadow:0 4px 8px #3498db33}
+.mh{width:100%;border:0;background:none;color:#fff;padding:13px 12px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;text-align:center;font-family:inherit}
+.mh>div{flex:1}.mh b{display:block;font-size:19px;font-weight:700;line-height:1.25;letter-spacing:.2px}.mh span{font-size:12.5px;opacity:.95;display:block;margin-top:3px}.ar{transition:transform .2s}.m.o .ar{transform:rotate(90deg)}
+.p{display:none;background:#fff;border:2px solid #3498db;border-top:0;border-radius:0 0 12px 12px;text-align:left}.m.o .p{display:block}.m.o{border-radius:12px 12px 0 0;background:#3498db}.m.o{overflow:visible}
+.sw{padding:8px;background:#edf2f7;position:sticky;top:0}.sw input{width:100%;padding:8px;border:1px solid #90cdf4;border-radius:6px;font-size:15px}
+.l{max-height:55vh;overflow-y:auto}.g{background:#1a365d;color:#fff;padding:8px 12px;font-size:12.5px;font-weight:bold}
+.l a{display:block;padding:10px 14px;border-bottom:1px solid #eee;color:#1e293b;text-decoration:none;font-size:15px}.l a:hover{background:#e8f0fe}
+mark{background:#fff176}.no{padding:14px;color:#999;font-style:italic;text-align:center}
+.ft{margin-top:18px;padding-top:14px;border-top:1px solid #e2e8f0}
+.ab{display:inline-block;padding:9px 18px;border-radius:8px;background:#1F74AD;color:#fff;text-decoration:none;font-size:14px;font-weight:600;box-shadow:0 3px 8px #1f74ad33;transition:background .2s,transform .2s}
+.ab:hover{background:#155e8a;transform:translateY(-1px)}
+</style></head><body><div class="c">
+<img src="icon.png" alt="Logo" onerror="this.style.display='none'">
+<h1>BÁO CÁO KIỂM TRA - GIÁM SÁT<br>THI HÀNH KỶ LUẬT CỦA ĐẢNG</h1><div id="menu"></div>
+<div class="ft"><a href="admin.html" class="ab">🔐 Quản trị</a></div>
+</div>
+<script>
+const MAU=[{f:"Mau_01.html",t:"ĐẢNG ỦY TRỰC THUỘC",d:"Chọn đơn vị lập báo cáo",g:["nhom1"]},
+{f:"Mau_02.html",t:"ỦY BAN KIỂM TRA",d:"Đảng ủy trực thuộc",g:["nhom2"]},
+{f:"Mau_03.html",t:"CHI BỘ TRỰC THUỘC",d:"Chọn chi bộ lập báo cáo",g:["nhom3","nhom4","nhom5"]}];
+const na=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D").toLowerCase();
+const hl=(s,q)=>q?s.replace(new RegExp("("+q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","gi"),"<mark>$1</mark>"):s;
+$m=document.getElementById("menu");
+MAU.forEach((x,i)=>{const e=document.createElement("div");e.className="m";
+ e.innerHTML=`<button class="mh"><div><b>${x.t}</b><span>${x.d}</span></div><span class="ar">▶</span></button><div class="p"><div class="sw"><input placeholder="🔍 Nhập tên hoặc số để tìm..."></div><div class="l"></div></div>`;
+ const L=e.querySelector(".l"),I=e.querySelector("input"),G=DS_NHOM.filter(n=>x.g.includes(n.id));
+ const draw=()=>{const q=na(I.value.trim()),raw=I.value.trim();let h="";
+  G.forEach(n=>{const ds=n.danhSach.filter(s=>na(s).includes(q));if(!ds.length)return;
+   h+=(G.length>1?`<div class="g">${n.ten}</div>`:"")+ds.map(s=>`<a href="${x.f}?dv=${encodeURIComponent(s)}">${hl(s,raw)}</a>`).join("")});
+  L.innerHTML=h||'<div class="no">Không tìm thấy tổ chức nào</div>'};
+ I.oninput=draw;draw();
+ e.querySelector(".mh").onclick=()=>{const o=e.classList.contains("o");document.querySelectorAll(".m").forEach(k=>k.classList.remove("o"));if(!o)e.classList.add("o")};
+ $m.appendChild(e)});
+</script></body></html>
